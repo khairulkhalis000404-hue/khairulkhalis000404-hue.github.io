@@ -1,5 +1,18 @@
 [
   {
+    "slug": "linkedin-minggu-utc",
+    "topic": "post8-normal-week",
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532609434338983936/",
+    "date": "2026-11-29",
+    "img": "2026-11-29-linkedin-minggu-utc.webp",
+    "w": 720,
+    "h": 900,
+    "title_ms": "Minggu biasa saya sebagai perunding unit trust",
+    "title_en": "What a normal week looks like for me as a unit trust consultant",
+    "alt": "Khairul Khalis berselfie bersama dua rakan sekerja pada waktu malam"
+  },
+  {
     "slug": "linkedin-dca",
     "topic": "post7-dca",
     "platform": "linkedin",
@@ -63,18 +76,5 @@
     "title_ms": "Lebih kurang 6 dari 10 pencarum tak on track untuk bersara selesa",
     "title_en": "About 6 in 10 members aren't on track to retire comfortably",
     "alt": "6/10 ahli tak on track untuk bersara selesa; sasaran Simpanan Asas sekitar RM390,000 pada umur 60"
-  },
-  {
-    "slug": "threads-prs-tax",
-    "topic": "post5-prs-tax",
-    "platform": "threads",
-    "url": "https://www.threads.com/@khrlkhls/post/DfmfAZsDPgH",
-    "date": "2026-11-11",
-    "img": "2026-11-11-threads-prs-tax.webp",
-    "w": 720,
-    "h": 900,
-    "title_ms": "Reminder: tahun taksiran 2026 habis 31 Disember. PRS boleh dapat tax relief sampai RM3,000",
-    "title_en": "Reminder: year of assessment 2026 ends 31 December. PRS can get you up to RM3,000 tax relief",
-    "alt": "PRS tax relief YA2026: masuk RM3,000, jimat cukai kira-kira RM330 (kadar 11%) atau RM570 (kadar 19%)"
   }
 ]
