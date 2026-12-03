@@ -29,7 +29,9 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
 <style>
   /* Theme: white first, MaxWealth blue second, a little yellow; dark mode follows the phone's setting */
   :root {
@@ -470,9 +472,9 @@
 </script>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="bar"><div class="bar-in"><img src="/assets/maxwealth-logo.png" alt="MaxWealth Consultancy, Inspiring Financial Excellence" width="800" height="241"></div></div>
+  <div class="bar"><div class="bar-in"><img src="/assets/maxwealth-logo.webp" alt="MaxWealth Consultancy, Inspiring Financial Excellence" width="800" height="241"></div></div>
   <div class="gate-in">
-    <div class="avatar"><img src="/assets/profile.jpg?v=2" alt="Khairul Khalis" width="112" height="112"></div>
+    <div class="avatar"><img src="/assets/profile.webp" alt="Khairul Khalis" width="112" height="112"></div>
     <h2 id="gateTitle">Selamat datang · Welcome</h2>
     <p>Pilih bahasa anda · Choose your language</p>
     <div class="gate-btns">
@@ -484,7 +486,7 @@
 
 <div class="bar">
   <div class="bar-in">
-    <img src="/assets/maxwealth-logo.png" alt="MaxWealth Consultancy, Inspiring Financial Excellence" width="800" height="241">
+    <img src="/assets/maxwealth-logo.webp" alt="MaxWealth Consultancy, Inspiring Financial Excellence" width="800" height="241">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ms" aria-pressed="true">BM</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -496,7 +498,7 @@
 
   <header class="hero">
     <div class="avatar">
-      <img src="/assets/profile.jpg?v=2" alt="Khairul Khalis" width="136" height="136">
+      <img src="/assets/profile.webp" alt="Khairul Khalis" width="136" height="136">
       <span class="badge" title="FIMM registered"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     </div>
     <h1>Khairul Khalis</h1>
@@ -555,7 +557,7 @@
     <h2 class="label">Ebook</h2>
     <div class="books">
       <a class="book" href="/ebook/sebelum-anda-labur.pdf" data-umami-event="Ebook percuma: download" target="_blank" rel="noopener">
-        <div class="cover"><img src="/assets/cover-free.jpg" alt="Ebook Sebelum Anda Labur" loading="lazy"></div>
+        <div class="cover"><img src="/assets/cover-free.webp" alt="Ebook Sebelum Anda Labur" loading="lazy"></div>
         <div class="body">
           <span class="tags"><span class="tag free" data-en="Free">Percuma</span></span>
           <span class="t">Sebelum Anda Labur</span>
@@ -564,7 +566,7 @@
         </div>
       </a>
       <a class="book paid" data-product="ut" data-umami-event="Ebook: Unit Trust Dari Zero" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Unit%20Trust%20Dari%20Zero" target="_blank" rel="noopener">
-        <div class="cover"><img src="/assets/cover-paid.jpg" alt="Ebook Unit Trust Dari Zero" loading="lazy"></div>
+        <div class="cover"><img src="/assets/cover-paid.webp" alt="Ebook Unit Trust Dari Zero" loading="lazy"></div>
         <div class="body">
           <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
           <span class="t">Unit Trust Dari Zero</span>
@@ -573,7 +575,7 @@
         </div>
       </a>
       <a class="book paid" data-product="urus" data-umami-event="Ebook: Urus Duit Dari Zero" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Urus%20Duit%20Dari%20Zero" target="_blank" rel="noopener">
-        <div class="cover"><img src="/assets/cover-urus-duit.jpg" alt="Ebook Urus Duit Dari Zero" loading="lazy"></div>
+        <div class="cover"><img src="/assets/cover-urus-duit.webp" alt="Ebook Urus Duit Dari Zero" loading="lazy"></div>
         <div class="body">
           <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
           <span class="t">Urus Duit Dari Zero</span>
@@ -582,7 +584,7 @@
         </div>
       </a>
       <a class="book paid combo" data-product="combo" data-umami-event="Ebook: Kombo 2 ebook" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Urus%20Duit%20+%20Unit%20Trust%20Dari%20Zero" target="_blank" rel="noopener">
-        <div class="cover duo"><img src="/assets/cover-urus-duit.jpg" alt="" loading="lazy"><img src="/assets/cover-paid.jpg" alt="" loading="lazy"></div>
+        <div class="cover duo"><img src="/assets/cover-urus-duit.webp" alt="" loading="lazy"><img src="/assets/cover-paid.webp" alt="" loading="lazy"></div>
         <div class="body">
           <span class="tags"><span class="tag" data-en="2-ebook combo">Kombo 2 ebook</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
           <span class="t">Urus Duit + Unit Trust Dari Zero</span>
@@ -703,7 +705,7 @@
 </main>
 
 <div class="endbar">
-  <img src="/assets/maxwealth-logo.png" alt="MaxWealth Consultancy" width="800" height="241" loading="lazy">
+  <img src="/assets/maxwealth-logo.webp" alt="MaxWealth Consultancy" width="800" height="241" loading="lazy">
   <p>© 2026 Khairul Khalis</p>
 </div>
 
