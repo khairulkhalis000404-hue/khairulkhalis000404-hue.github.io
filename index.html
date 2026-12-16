@@ -568,7 +568,7 @@
       <a class="book paid" data-product="ut" data-umami-event="Ebook: Unit Trust Dari Zero" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Unit%20Trust%20Dari%20Zero" target="_blank" rel="noopener">
         <div class="cover"><img src="/assets/cover-paid.webp" alt="Ebook Unit Trust Dari Zero" loading="lazy"></div>
         <div class="body">
-          <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
+          <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 1 Jan">Promo hingga 1 Jan</span></span>
           <span class="t">Unit Trust Dari Zero</span>
           <span class="d" data-en="From “what is this?” to reading a fund fact sheet like a pro.">Dari “apa benda ni” sampai boleh baca fund fact sheet.</span>
           <span class="foot"><span class="price"><b>RM29</b><s>RM39</s></span><span class="go" data-en="Get it →">Dapatkan →</span></span>
@@ -577,7 +577,7 @@
       <a class="book paid" data-product="urus" data-umami-event="Ebook: Urus Duit Dari Zero" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Urus%20Duit%20Dari%20Zero" target="_blank" rel="noopener">
         <div class="cover"><img src="/assets/cover-urus-duit.webp" alt="Ebook Urus Duit Dari Zero" loading="lazy"></div>
         <div class="body">
-          <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
+          <span class="tags"><span class="tag" data-en="Full ebook">Ebook penuh</span><span class="tag promo" data-en="Promo until 1 Jan">Promo hingga 1 Jan</span></span>
           <span class="t">Urus Duit Dari Zero</span>
           <span class="d" data-en="Take control of your money, get out of debt and start building your future.">Kawal duit, keluar dari hutang dan mula bina masa depan.</span>
           <span class="foot"><span class="price"><b>RM29</b><s>RM39</s></span><span class="go" data-en="Get it →">Dapatkan →</span></span>
@@ -586,10 +586,10 @@
       <a class="book paid combo" data-product="combo" data-umami-event="Ebook: Kombo 2 ebook" href="https://wa.me/60194024401?text=EBOOK%20-%20Saya%20berminat%20dengan%20ebook%20Urus%20Duit%20+%20Unit%20Trust%20Dari%20Zero" target="_blank" rel="noopener">
         <div class="cover duo"><img src="/assets/cover-urus-duit.webp" alt="" loading="lazy"><img src="/assets/cover-paid.webp" alt="" loading="lazy"></div>
         <div class="body">
-          <span class="tags"><span class="tag" data-en="2-ebook combo">Kombo 2 ebook</span><span class="tag promo" data-en="Promo until 30 Nov">Promo hingga 30 Nov</span></span>
+          <span class="tags"><span class="tag" data-en="2-ebook combo">Kombo 2 ebook</span><span class="tag promo" data-en="Promo until 1 Jan">Promo hingga 1 Jan</span></span>
           <span class="t">Urus Duit + Unit Trust Dari Zero</span>
-          <span class="d" data-en="Both ebooks together, save <b class='save'>RM9</b>.">Dua-dua ebook sekali, jimat <b class="save">RM9</b>.</span>
-          <span class="foot"><span class="price"><b>RM49</b><s>RM69</s></span><span class="go" data-en="Get it →">Dapatkan →</span></span>
+          <span class="d" data-en="Both ebooks together, save <b class='save'>RM19</b>.">Dua-dua ebook sekali, jimat <b class="save">RM19</b>.</span>
+          <span class="foot"><span class="price"><b>RM39</b><s>RM69</s></span><span class="go" data-en="Get it →">Dapatkan →</span></span>
         </div>
       </a>
     </div>
@@ -858,21 +858,37 @@
       el.setAttribute('data-en', el.getAttribute('data-en').replace('{app}', inApp || 'social media'));
     });
 
-    // Ebook prices: promo until 30 Nov 2026 (Malaysia time), then the normal price; ?promoEnded=1 previews the after state
-    var promoOver = Date.now() >= Date.parse('2026-12-01T00:00:00+08:00') ||
-      new URLSearchParams(location.search).get('promoEnded') === '1';
+    // Ebook prices (Malaysia time): 2-hour flash sale (Urus Duit RM19, combo RM38), then promo RM29 each / combo RM39
+    // until 1 Jan 2027, then the normal price. Preview with ?promo=flash|promo|ended (?promoEnded=1 = ended).
+    var FLASH_END = Date.parse('2026-12-17T04:20:00+08:00');
+    var PROMO_END = Date.parse('2027-01-02T00:00:00+08:00');
+    var PHASE_PRICES = { flash: { ut: 29, urus: 19, combo: 38 }, promo: { ut: 29, urus: 29, combo: 39 } };
+    var qs = new URLSearchParams(location.search);
+    var phase = qs.get('promoEnded') === '1' ? 'ended' : (PHASE_PRICES[qs.get('promo')] || qs.get('promo') === 'ended') ? qs.get('promo')
+      : Date.now() < FLASH_END ? 'flash' : Date.now() < PROMO_END ? 'promo' : 'ended';
+    var promoOver = phase === 'ended';
     var PRODUCTS = {
-      ut: { name: 'Unit Trust Dari Zero', promo: 29, normal: 39 },
-      urus: { name: 'Urus Duit Dari Zero', promo: 29, normal: 39 },
-      combo: { name: 'Kombo Urus Duit Dari Zero + Unit Trust Dari Zero', promo: 49, normal: 69 }
+      ut: { name: 'Unit Trust Dari Zero', normal: 39 },
+      urus: { name: 'Urus Duit Dari Zero', normal: 39 },
+      combo: { name: 'Kombo Urus Duit Dari Zero + Unit Trust Dari Zero', normal: 69 }
     };
-    function priceNow(key) { return promoOver ? PRODUCTS[key].normal : PRODUCTS[key].promo; }
+    function priceNow(key) { return promoOver ? PRODUCTS[key].normal : PHASE_PRICES[phase][key]; }
+    function isFlash(key) { return phase === 'flash' && PHASE_PRICES.flash[key] < PHASE_PRICES.promo[key]; }
+    function flashEnds(en) {
+      var d = new Date(FLASH_END + 8 * 3600e3), h = d.getUTCHours(), m = d.getUTCMinutes();
+      var t = (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m;
+      return en ? t + (h < 12 ? ' am' : ' pm') : t + (h < 12 ? ' pagi' : h < 14 ? ' tengah hari' : h < 19 ? ' petang' : ' malam');
+    }
+    function promoLabel(key, en) {
+      if (isFlash(key)) return (en ? 'Flash sale until ' : 'Flash sale hingga ') + flashEnds(en);
+      return en ? 'Promo until 1 Jan' : 'Promo hingga 1 Jan';
+    }
     function renderPrices() {
       document.querySelectorAll('.book.paid').forEach(function (b) {
         var key = b.dataset.product, p = PRODUCTS[key], now = priceNow(key);
         b.querySelector('.price').innerHTML = '<b>RM' + now + '</b>' + (promoOver ? '' : '<s>RM' + p.normal + '</s>');
         var promoTag = b.querySelector('.tag.promo');
-        if (promoTag) promoTag.hidden = promoOver;
+        if (promoTag) { promoTag.hidden = promoOver; promoTag.textContent = promoLabel(key, current === 'en'); }
         b.href = 'https://wa.me/60194024401?text=' + encodeURIComponent('EBOOK - Saya berminat dengan ebook ' + p.name + ' (RM' + now + ')');
       });
       var save = document.querySelector('.book.combo .save');
@@ -934,7 +950,7 @@
       document.querySelectorAll('#buyEbook .amt').forEach(function (b) { b.textContent = amt; });
       document.querySelector('#buyEbook .buy-name').textContent = p.name;
       document.querySelector('#buyEbook .buy-price').textContent = promoOver ? amt
-        : amt + (en ? ' (promo until 30 Nov, normally RM' + p.normal + ')' : ' (promo hingga 30 Nov, harga biasa RM' + p.normal + ')');
+        : amt + ' (' + promoLabel(buyKey, en).replace(/^[PF]/, function (c) { return c.toLowerCase(); }) + (en ? ', normally RM' : ', harga biasa RM') + p.normal + ')';
       var link = document.getElementById('tngLink');
       document.getElementById('tngLinkBox').hidden = !TNG_PAY_LINK;
       if (TNG_PAY_LINK) {
